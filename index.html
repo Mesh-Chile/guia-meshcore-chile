@@ -196,6 +196,8 @@ code.inline{
 
 .check{list-style:none;margin:0;padding:0;columns:2;column-gap:30px}
 .check li{break-inside:avoid;position:relative;padding-left:30px;margin-bottom:13px;font-size:.93rem}
+.card .check{columns:1;margin-top:4px}
+.card .check li:last-child{margin-bottom:0}
 .check li::before{
   content:"";position:absolute;left:0;top:.15em;width:16px;height:16px;
   border:1.5px solid var(--ink);background:var(--card);
@@ -257,7 +259,7 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 <header class="masthead">
   <div class="brandbar">
     <span><b>MeshChile</b> · Comunidad mesh de Chile</span>
-    <span>Doc v0.7 · 27 noviembre 2026</span>
+    <span>Doc v0.7 · 10 diciembre 2026</span>
   </div>
 
   <h1><span class="thin">De la caja al mesh en una tarde</span>La guía definitiva a <em>MeshCore</em> Chile</h1>
@@ -391,12 +393,12 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
         <li><b>Conecta</b> la placa por USB —con su antena puesta— y verifica que encienda.</li>
         <li><b>Elige tu modelo exacto.</b> Un Heltec V3 no es un V2: el firmware equivocado deja el equipo mudo.</li>
         <li><b>Elige el rol</b>: <code class="inline">Companion</code> o <code class="inline">Repeater</code>. En companion vas a ver variantes — <i>Bluetooth</i> es la normal para usar con el teléfono.</li>
-        <li><b>Versión: usa 1.18.</b> Es la que recomendamos en Chile.</li>
+        <li><b>Versión: usa 1.19.</b> Es la que recomendamos en Chile.</li>
         <li><b>Flash</b> y espera. Si el navegador no lista el puerto, sospecha del cable antes que del equipo.</li>
       </ul>
       <div class="warn">
         <span class="tag">Piso mínimo absoluto: 1.14.1</span>
-        <p>La red chilena corre en <b>2 bytes</b>. Un repetidor con firmware anterior a 1.14 <b>descarta en silencio</b> esos paquetes: no rebota nada y nadie te avisa. Por eso vamos derecho a 1.18 y no miramos atrás.</p>
+        <p>La red chilena corre en <b>2 bytes</b>. Un repetidor con firmware anterior a 1.14 <b>descarta en silencio</b> esos paquetes: no rebota nada y nadie te avisa. Por eso vamos derecho a 1.19 y no miramos atrás.</p>
       </div>
     </div>
     <div>
@@ -529,7 +531,7 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
   <div class="warn">
     <span class="tag">El costo</span>
-    <p>Pasar a 2 bytes baja el máximo de saltos de 64 a 32. Para Chile sobra: ninguna ruta real se acerca a 32 saltos. Lo que <b>no</b> sobra es que todos los repetidores del camino entiendan 2 bytes — de ahí que recomendemos 1.18 parejo.</p>
+    <p>Pasar a 2 bytes baja el máximo de saltos de 64 a 32. Para Chile sobra: ninguna ruta real se acerca a 32 saltos. Lo que <b>no</b> sobra es que todos los repetidores del camino entiendan 2 bytes — de ahí que recomendemos 1.19 parejo.</p>
   </div>
 
   <h3 style="font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.3rem;margin:32px 0 14px">Hay que dejarlo definido en los dos lados</h3>
@@ -658,18 +660,39 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
     <div class="snum">07</div>
     <div><span class="kicker">Antes de decir "no me funciona"</span><h2>Checklist de puesta en marcha</h2></div>
   </div>
-  <ul class="check mt-s">
-    <li>Antena de 915 MHz puesta antes de energizar.</li>
-    <li>Firmware <b>1.18</b>, rol correcto.</li>
-    <li>Preajuste en <b>Custom</b>, no en un preset regional.</li>
-    <li>Frecuencia <b>927.875</b> · BW <b>62.5</b> · SF <b>8</b> · CR <b>5</b>.</li>
-    <li>Companion: Path Hash Size en <b>2-byte</b>.</li>
-    <li>Repetidor: <code class="inline">set path.hash.mode 1</code> + reboot.</li>
-    <li>Repetidor: llave del RFC cargada y seed respaldado.</li>
-    <li>Repetidor: clave de admin cambiada (viene <code class="inline">password</code>).</li>
-    <li>Advert enviado y contactos apareciendo en la app.</li>
-    <li>Nodo publicado en el <a href="https://mapa-msc.meshchile.cl/" target="_blank" rel="noopener">mapa en vivo de MeshChile</a>.</li>
-  </ul>
+  <p class="lede">Revisa solo la lista de tu rol. Si montas los dos equipos, recorre cada lista por separado: son firmwares distintos y se configuran distinto.</p>
+
+  <div class="grid2">
+    <div class="card accent">
+      <span class="role">Firmware A · tu equipo personal</span>
+      <h3>Checklist companion</h3>
+      <ul class="check">
+        <li>Antena de 915 MHz puesta antes de energizar.</li>
+        <li>Firmware <b>Companion 1.19</b> (variante <i>Bluetooth</i> para usar con el teléfono).</li>
+        <li>Preajuste en <b>Custom</b>, no en un preset regional.</li>
+        <li>Frecuencia <b>927.875</b> · BW <b>62.5</b> · SF <b>8</b> · CR <b>5</b>.</li>
+        <li>Default Path Hash Size en <b>2-byte</b> (Configuración → Experimental).</li>
+        <li>Advert enviado y contactos apareciendo en la app.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="role">Firmware B · infraestructura</span>
+      <h3>Checklist repetidor</h3>
+      <ul class="check">
+        <li>Antena de 915 MHz puesta antes de energizar.</li>
+        <li>Firmware <b>Repeater 1.19</b>.</li>
+        <li>Preajuste en <b>Custom</b>, no en un preset regional.</li>
+        <li>Frecuencia <b>927.875</b> · BW <b>62.5</b> · SF <b>8</b> · CR <b>5</b>.</li>
+        <li><code class="inline">set path.hash.mode 1</code> + reboot.</li>
+        <li>Llave del RFC cargada y seed respaldado.</li>
+        <li>Clave de admin cambiada (viene <code class="inline">password</code>).</li>
+        <li>Ubicación cargada a mano con <code class="inline">set lat</code> y <code class="inline">set lon</code> (en Chile los dos van en negativo), salvo que la placa traiga GPS integrado.</li>
+        <li><code class="inline">advert flood</code> enviado y el repetidor aparece en los contactos de otros nodos.</li>
+        <li>Repetidor publicado en el <a href="https://mapa-msc.meshchile.cl/" target="_blank" rel="noopener">mapa en vivo de MeshChile</a>.</li>
+      </ul>
+    </div>
+  </div>
 
   <div class="warn">
     <span class="tag">Si no ves a nadie</span>
@@ -679,7 +702,7 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
   <div class="card" style="margin-top:20px">
     <span class="role">Último paso</span>
     <h3>Ponte en el mapa</h3>
-    <p style="margin-bottom:0">Cuando tu nodo esté andando, publícalo en el <a href="https://mapa-msc.meshchile.cl/" target="_blank" rel="noopener">mapa en vivo de MeshChile</a>. Ahí se ve la malla completa en tiempo real: quién está arriba, quién se cayó y dónde quedan huecos de cobertura. Un repetidor que nadie sabe que existe no ayuda a nadie a planificar el siguiente.</p>
+    <p style="margin-bottom:0">Cuando tu repetidor esté andando y con su ubicación cargada, publícalo en el <a href="https://mapa-msc.meshchile.cl/" target="_blank" rel="noopener">mapa en vivo de MeshChile</a>. Ahí se ve la malla completa en tiempo real: quién está arriba, quién se cayó y dónde quedan huecos de cobertura. Un repetidor que nadie sabe que existe no ayuda a nadie a planificar el siguiente. Un companion solo aparece si comparte su posición, y eso queda a tu criterio.</p>
   </div>
 
   <h3 style="font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.3rem;margin:34px 0 14px">Así se ve cuando funcionó</h3>
