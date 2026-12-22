@@ -259,7 +259,7 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 <header class="masthead">
   <div class="brandbar">
     <span><b>MeshChile</b> · Comunidad mesh de Chile</span>
-    <span>Doc v0.7 · 10 diciembre 2026</span>
+    <span>Doc v0.7 · 22 diciembre 2026</span>
   </div>
 
   <h1><span class="thin">De la caja al mesh en una tarde</span>La guía definitiva a <em>MeshCore</em> Chile</h1>
@@ -575,7 +575,7 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
     <div class="card">
       <span class="role">Paso 1</span>
       <h3>Genera tu llave alineada</h3>
-      <p>Anda a <a href="https://mc-keygen.meshchile.cl" target="_blank" rel="noopener">mc-keygen.meshchile.cl</a>, revisa el prefijo que te corresponde según el RFC y genera. Todo el cálculo ocurre en tu navegador: <b>nada sale de tu equipo</b>.</p>
+      <p>Anda a <a href="https://mc-keygen.meshchile.cl" target="_blank" rel="noopener">mc-keygen.meshchile.cl</a>, revisa el prefijo que te corresponde según el RFC y genera. Todo el cálculo ocurre en tu navegador: <b>tu llave privada nunca sale de tu equipo</b>.</p>
       <ul class="tick">
         <li>La <b>pública</b> es tu identidad visible en la red y en los mapas.</li>
         <li>El sitio te entrega el <b>seed</b> con el que se reconstruye la identidad. Ése es el dato que vas a cargar.</li>
@@ -649,6 +649,33 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
         <br>
         <b>Ejemplo</b> (rol + comuna o cerro + indicativo/handle): <code class="inline">RPT-Ñuñoa-CE3WTZ</code> (con indicativo) o <code class="inline">RPT-Ñuñoa-n3v</code> (con handle).
       </p>
+    </div>
+  </div>
+
+  <div class="card accent" style="margin-top:34px">
+    <span class="role">Para todo operador de repetidor</span>
+    <h3>Los mandamientos del operador</h3>
+    <div class="grid2" style="margin-top:16px">
+      <div>
+        <p style="color:var(--ink)"><b>1. Mantendrás la hora sincronizada.</b></p>
+        <p>La hora es fundamental, tanto para la salud del repetidor como para la de la malla. Los adverts van fechados: si tu reloj se atrasa, los demás nodos los descartan por antiguos y tu repetidor deja de actualizarse en sus contactos.</p>
+        <ul class="tick">
+          <li>Revísala con <code class="inline">clock</code>. Responde en <b>UTC</b>, no en hora de Chile.</li>
+          <li>Corrígela con <code class="inline">clock sync</code> desde la app, conectado como admin. Toma la hora de tu teléfono.</li>
+          <li>Si está adelantada, no deja retroceder: manda <code class="inline">clkreboot</code> y sincroniza de nuevo.</li>
+          <li>Revísala siempre después de un reinicio o un corte de energía.</li>
+        </ul>
+      </div>
+      <div>
+        <p style="color:var(--ink)"><b>2. Crearás tu repetidor con la llave de mc-keygen y lo inscribirás en el padrón.</b></p>
+        <p>Todo repetidor nuevo parte con una llave generada en <a href="https://mc-keygen.meshchile.cl" target="_blank" rel="noopener">mc-keygen.meshchile.cl</a> y queda inscrito en el <b>padrón nacional</b>. Eliges tu comuna y rol, y el sitio busca una llave que calce con el patrón de prefijo que te toca. Así nadie más ocupa tu identificador.</p>
+        <ul class="tick">
+          <li>No dejes la llave al azar que el equipo creó al arrancar.</li>
+          <li>No inventes un prefijo propio: usa el que te corresponde.</li>
+          <li>Generar la llave no basta: usa <b>Registrar en el padrón nacional</b>. Solo se envía la llave pública, nunca la privada.</li>
+          <li>Carga la llave <b>antes</b> de instalar el repetidor en altura y respalda el seed.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
