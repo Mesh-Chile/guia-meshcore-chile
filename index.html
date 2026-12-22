@@ -704,6 +704,7 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
         <li>Frecuencia <b>927.875</b> · BW <b>62.5</b> · SF <b>8</b> · CR <b>5</b>.</li>
         <li>Default Path Hash Size en <b>2-byte</b> (Configuración → Experimental).</li>
         <li>Advert enviado y contactos apareciendo en la app.</li>
+        <li>Canales <code class="inline">#bots</code> y <code class="inline">#emergencias</code> agregados, aparte del público.</li>
       </ul>
     </div>
 
@@ -735,6 +736,51 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
     <h3>Ponte en el mapa</h3>
     <p>Cuando tu repetidor esté andando y con su ubicación cargada, publícalo en el <a href="https://mapa-msc.meshchile.cl/" target="_blank" rel="noopener">mapa en vivo de MeshChile</a>. Ahí se ve la malla completa en tiempo real: quién está arriba, quién se cayó y dónde quedan huecos de cobertura. Un repetidor que nadie sabe que existe no ayuda a nadie a planificar el siguiente. Un companion solo aparece si comparte su posición, y eso queda a tu criterio.</p>
     <p style="margin-bottom:0">Para mirar más a fondo está el <a href="https://analyzer-mc.meshchile.cl/" target="_blank" rel="noopener">analizador de MeshChile</a>: paquetes en vivo, nodos y rutas de la malla. Sirve para comprobar si tu repetidor se está escuchando y por dónde pasa el tráfico.</p>
+  </div>
+
+  <h3 style="font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.3rem;margin:34px 0 14px">Solo companion: únete a los canales</h3>
+  <p class="lede">El canal público ya viene en la app. Aparte de ése, la red chilena usa dos canales con hashtag que conviene agregar: en la app, entra a los canales, agrega uno nuevo de tipo <strong>hashtag</strong> y escribe el nombre tal cual, en minúsculas.</p>
+
+  <div class="grid3">
+    <div class="card">
+      <span class="role">Conversación</span>
+      <h3>Público</h3>
+      <p style="margin:0">El canal general de la malla. Úsalo para saludar, presentarte y conversar. Las pruebas van en <code class="inline">#bots</code>.</p>
+    </div>
+    <div class="card">
+      <span class="role">Pruebas</span>
+      <h3 style="text-transform:none">#bots</h3>
+      <p>Para interactuar con los bots de la red y probar tu equipo sin llenar el canal público.</p>
+      <ul class="tick">
+        <li><code class="inline">#ping</code> un bot responde con la señal y los saltos con que le llegaste.</li>
+        <li><code class="inline">#test</code> confirma que tu mensaje se recibió.</li>
+        <li><code class="inline">#ayuda</code> la lista completa de comandos.</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <span class="role">Alertas</span>
+      <h3 style="text-transform:none">#emergencias</h3>
+      <p>Un bot publica aquí las alertas de <b>SENAPRED</b> (nivel, zona, motivo y hora) y los sismos fuertes.</p>
+      <ul class="tick">
+        <li>Aquí el bot solo atiende comandos de emergencia: <code class="inline">#sae-ultima</code> <code class="inline">#sismos</code> <code class="inline">#marejadas</code> <code class="inline">#farmacia</code>.</li>
+        <li>No hagas pruebas en este canal: déjalo libre para lo importante.</li>
+        <li>Es un apoyo de la comunidad y un mensaje puede no llegarte. <b>No reemplaza los canales oficiales.</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Qué le puedes pedir al bot</h3>
+    <p>Escríbelos en <code class="inline">#bots</code>, siempre con el <b>#</b> adelante. Algunos llevan un lugar: <code class="inline">#eltiempo Temuco</code>, <code class="inline">#pronostico Valparaíso</code>, <code class="inline">#farmacia Antofagasta</code>, <code class="inline">#sismo valparaiso</code>.</p>
+    <div class="grid3" style="line-height:2">
+      <div><span class="role">Tu equipo</span><code class="inline">#ping</code> <code class="inline">#test</code> <code class="inline">#hola</code> <code class="inline">#eco</code> <code class="inline">#uptime</code></div>
+      <div><span class="role">Red</span><code class="inline">#nodos</code> <code class="inline">#vecinos</code> <code class="inline">#nodo</code> <code class="inline">#whois</code> <code class="inline">#stats</code> <code class="inline">#tr</code></div>
+      <div><span class="role">Clima</span><code class="inline">#eltiempo</code> <code class="inline">#pronostico</code> <code class="inline">#luna</code> <code class="inline">#uv</code> <code class="inline">#aire</code></div>
+      <div><span class="role">Emergencia</span><code class="inline">#sae</code> <code class="inline">#sae-ultima</code> <code class="inline">#sae-estado</code> <code class="inline">#sismos</code> <code class="inline">#sismo</code> <code class="inline">#marejadas</code></div>
+      <div><span class="role">Datos útiles</span><code class="inline">#farmacia</code> <code class="inline">#farmacias</code> <code class="inline">#indicadores</code> <code class="inline">#dolar</code> <code class="inline">#uf</code> <code class="inline">#utm</code> <code class="inline">#btc</code></div>
+      <div><span class="role">Mensajes y juegos</span><code class="inline">#boletin</code> <code class="inline">#bbs</code> <code class="inline">#trivia</code> <code class="inline">#dado</code> <code class="inline">#moneda</code> <code class="inline">#fortuna</code></div>
+    </div>
+    <p style="margin:16px 0 0">Cada respuesta ocupa aire de toda la malla: pide lo que necesites, sin repetir. <code class="inline">#bbs</code> y <code class="inline">#trivia</code> necesitan mensaje directo al bot. Si llegas por un bridge desde otra isla, los comandos de respuesta larga no están disponibles.</p>
   </div>
 
   <h3 style="font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.3rem;margin:34px 0 14px">Así se ve cuando funcionó</h3>
